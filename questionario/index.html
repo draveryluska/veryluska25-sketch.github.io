@@ -40,6 +40,7 @@ textarea{min-height:84px;resize:vertical}
 .ops input:checked+span{background:var(--wine);border-color:var(--wine);color:#fff}
 .ops input:focus-visible+span{outline:3px solid #c9a45c;outline-offset:2px}
 .row{display:grid;grid-template-columns:1fr 120px;gap:12px}
+.aviso{background:#fff7e3;border:1.5px solid #c9a45c;border-radius:14px;padding:14px 16px;font-size:15px;margin-bottom:14px}
 .err{color:#a3162a;font-size:14px;margin-top:6px}
 .send{display:flex;align-items:center;justify-content:center;gap:10px;width:100%;min-height:56px;border:0;border-radius:999px;background:var(--gg);color:var(--wine2);font:600 17px Montserrat,sans-serif;cursor:pointer;box-shadow:0 10px 24px -12px rgba(184,147,74,.9)}
 .after{font-size:14px;color:var(--soft);margin-top:14px;text-align:center}
@@ -58,6 +59,12 @@ textarea{min-height:84px;resize:vertical}
 </header>
 
 <form id="f" novalidate>
+  <fieldset>
+    <legend>Pagamento</legend>
+    <div class="q"><p class="lb">Como você pagou?</p>
+      <div class="ops" data-n="pagamento" data-t="radio">Pix|Cartão de crédito</div></div>
+  </fieldset>
+
   <fieldset>
     <legend>Sobre você</legend>
     <div class="q row">
@@ -113,25 +120,29 @@ textarea{min-height:84px;resize:vertical}
     <label class="cons"><input id="ok" type="checkbox"><span>Entendo que este é um plano de skincare feito a partir das minhas respostas, sem avaliação presencial, e que não substitui a consulta presencial.</span></label>
   </fieldset>
 
+  <div class="aviso"><b>Importante:</b> quando o WhatsApp abrir, envie a mensagem e <b>anexe o comprovante de pagamento</b> na mesma conversa. Se quiser, mande também 2 fotos do rosto sem maquiagem (de frente e de lado), com luz natural.</div>
   <p class="err" id="err" role="alert" hidden></p>
   <button class="send" type="submit">Enviar respostas pelo WhatsApp</button>
-  <p class="after">Depois de enviar, mande também o comprovante e, se quiser, 2 fotos do rosto sem maquiagem (de frente e de lado) com luz natural.</p>
+
 </form>
 
 <script>
 {
 const WA='5563991258121';
+const pg=new URLSearchParams(location.search).get('pg');
 document.querySelectorAll('.ops').forEach(d=>{
   const n=d.dataset.n,t=d.dataset.t,o=d.textContent.split('|');
   d.setAttribute('role',t==='radio'?'radiogroup':'group');
   d.setAttribute('aria-label',d.closest('.q').querySelector('.lb').textContent);
   d.innerHTML=o.map(v=>`<label><input type="${t}" name="${n}" value="${v}"><span>${v}</span></label>`).join('');
 });
+if(pg){const v=pg==='pix'?'Pix':pg==='cartao'?'Cartão de crédito':'';const i=v&&document.querySelector(`input[name="pagamento"][value="${v}"]`);if(i)i.checked=true}
 const val=id=>document.getElementById(id).value.trim();
 const pick=n=>[...document.querySelectorAll(`input[name="${n}"]:checked`)].map(i=>i.value).join(', ')||'—';
 document.getElementById('f').addEventListener('submit',e=>{
   e.preventDefault();
   const err=document.getElementById('err'),faltando=[];
+  if(pick('pagamento')==='—')faltando.push('como você pagou');
   if(!val('nome'))faltando.push('nome');
   if(!val('idade'))faltando.push('idade');
   if(pick('pele')==='—')faltando.push('como a pele fica no meio do dia');
@@ -142,6 +153,7 @@ document.getElementById('f').addEventListener('submit',e=>{
   err.hidden=true;
   const t=[
 '*Skincare online · Questionário*','',
+'*Pagamento:* '+pick('pagamento')+(pick('pagamento')==='Pix'?' · vou enviar o comprovante agora':''),'',
 '*Nome:* '+val('nome'),'*Idade:* '+val('idade'),'*Cidade:* '+(val('cidade')||'—'),'',
 '*Pele no meio do dia:* '+pick('pele'),'*Sensível:* '+pick('sensivel'),'',
 '*Queixas:* '+pick('queixas'),'*Principal:* '+(val('principal')||'—'),'',

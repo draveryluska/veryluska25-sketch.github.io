@@ -84,6 +84,15 @@ ul.inc span{font-size:14.5px;color:var(--soft)}
 .ostep strong{display:block}.ostep span{font-size:14.5px;color:var(--soft)}
 .obtns{display:grid;gap:10px;margin-top:22px;max-width:420px}
 .obtns .lk{text-align:center;font-size:14.5px;color:var(--wine);font-weight:600;padding:10px}
+.btn.o2{border:1.5px solid var(--wine);color:var(--wine);background:#fff}
+button.btn{border:0;cursor:pointer;width:100%}
+.pix{background:var(--cream);border:1px solid var(--line);border-radius:18px;padding:20px;text-align:center;display:grid;gap:10px;justify-items:center}
+.pix img{width:200px;height:200px;border-radius:12px;background:#fff;border:1px solid var(--line)}
+.pix .pv{font:600 34px "Cormorant Garamond",serif;color:var(--wine);line-height:1}
+.pix .pr{font-size:14px;color:var(--soft)}
+.pix .pl{font-size:12.5px;letter-spacing:.16em;text-transform:uppercase;color:#9a7432;margin-top:4px}
+.pix code{display:block;width:100%;font-size:12px;word-break:break-all;background:#fff;border:1px dashed var(--line);border-radius:10px;padding:10px;text-align:left;user-select:all}
+.pix .ph{font-size:14px;color:var(--soft);text-align:left}
 .note{font-size:13.5px;color:var(--soft);margin-top:14px;max-width:34em}
 
 /* avaliacao */
@@ -197,13 +206,24 @@ footer .reg{letter-spacing:.18em;text-transform:uppercase;font-size:12.5px;margi
       <p class="lead">Para quem quer começar a cuidar da pele investindo pouco, sem vir ao consultório. Você responde um questionário rápido e recebe a sua rotina no WhatsApp.</p>
       <span class="tag">Você escolhe: produtos premium ou mais em conta</span>
       <div class="obtns">
-        <a class="btn g" id="pagar" href="#">Pagar R$ 69,90 · Pix ou cartão</a>
+        <button class="btn g" type="button" id="bPix" aria-expanded="false" aria-controls="pix">Pagar no Pix</button>
+        <div class="pix" id="pix" hidden>
+          <img src="img/pix-6990.png" alt="QR Code Pix de R$ 69,90" width="200" height="200">
+          <p class="pv">R$ 69,90</p>
+          <p class="pr">Recebedor: V M Sousa · Palmas<br>CNPJ 66.242.565/0001-93</p>
+          <p class="pl">Pix copia e cola</p>
+          <code id="pixCode">00020101021126360014br.gov.bcb.pix011466242565000193520400005303986540569.905802BR591666 2 5 V M SOUSA6006PALMAS62070503***63045438</code>
+          <button class="btn w" type="button" id="copiar">Copiar código Pix</button>
+          <p class="ph">Abra o app do seu banco, escolha <b>Pix copia e cola</b> (ou leia o QR Code) e confira o valor de R$ 69,90. Depois de pagar, responda o questionário e envie o comprovante no WhatsApp.</p>
+          <a class="btn g" href="questionario/?pg=pix">Já paguei · responder o questionário</a>
+        </div>
+        <a class="btn o2" id="pagar" href="#">Pagar no cartão de crédito</a>
         <a class="lk" href="questionario/">Já paguei · responder o questionário →</a>
       </div>
       <p class="note">É uma orientação de skincare feita a partir das suas respostas, sem avaliação presencial. Para tratamentos e uma avaliação completa da pele, agende a consulta.</p>
     </div>
     <ol class="ostep">
-      <li><i>1</i><div><strong>Você faz o pagamento</strong><span>R$ 69,90 pelo link, no Pix ou no cartão</span></div></li>
+      <li><i>1</i><div><strong>Você faz o pagamento</strong><span>R$ 69,90 no Pix ou no cartão de crédito</span></div></li>
       <li><i>2</i><div><strong>Responde o questionário</strong><span>tipo de pele, queixa principal, o que já usa e quanto quer investir</span></div></li>
       <li><i>3</i><div><strong>Envia pelo WhatsApp</strong><span>suas respostas chegam prontas para mim, junto com o comprovante</span></div></li>
       <li><i>4</i><div><strong>Recebe o seu plano</strong><span>rotina de manhã e noite em PDF, com produtos e modo de uso</span></div></li>
@@ -285,6 +305,12 @@ const AV=[['Bioestimulador','Facial · injetável','estímulo de colágeno para 
 const WN='https://wa.me/5563991258121?text=';
 document.getElementById('agrid').innerHTML=AV.map(([n,a,d,m])=>`<a class="acard" href="${WN+encodeURIComponent(`Olá, Veryluska! Quero agendar uma avaliação para ${m}.`)}"><p class="k">${a}</p><h3>${n}</h3><span>${d}</span><em>${icon}Agendar avaliação</em></a>`).join('');
 const PAGAMENTO='https://link.infinitepay.io/draverykuska/VC1DLTItSQ-quGsCbxgkS-69,90';// link de pagamento do skincare online (quando tiver)
+const bPix=document.getElementById('bPix'),pix=document.getElementById('pix');
+bPix.addEventListener('click',()=>{const o=pix.hidden;pix.hidden=!o;bPix.setAttribute('aria-expanded',o);if(o)pix.scrollIntoView({behavior:'smooth',block:'nearest'})});
+const cp=document.getElementById('copiar');
+cp.addEventListener('click',async()=>{const t=document.getElementById('pixCode').textContent.trim();
+ try{await navigator.clipboard.writeText(t)}catch(e){const r=document.createRange();r.selectNodeContents(document.getElementById('pixCode'));const sel=getSelection();sel.removeAllRanges();sel.addRange(r);document.execCommand('copy')}
+ cp.textContent='Código copiado ✓';setTimeout(()=>cp.textContent='Copiar código Pix',2500)});
 document.getElementById('pagar').href=PAGAMENTO||'https://wa.me/5563991258121?text='+encodeURIComponent('Olá, Veryluska! Quero o skincare personalizado online (R$ 69,90). Como faço o pagamento?');
 document.getElementById('wConsulta').href=wa('Olá, Veryluska! Quero agendar minha consulta (limpeza de pele + avaliação facial + skincare personalizado).');
 }
