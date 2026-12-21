@@ -215,7 +215,7 @@ footer .reg{letter-spacing:.18em;text-transform:uppercase;font-size:12.5px;margi
   <div class="wrap">
     <p class="k">Procedimentos</p>
     <h2>Agende sua avaliação</h2>
-    <p class="lead">Todo tratamento começa por uma avaliação. Escolha a área e me chame no WhatsApp para marcarmos o seu horário.</p>
+    <p class="lead">Todo procedimento começa por uma avaliação. Escolha o que você quer e me chame no WhatsApp para marcarmos o seu horário. Para tratamentos de pele do rosto, como limpeza, revitalização e microagulhamento, comece pela <a href="#consulta">consulta</a>.</p>
     <div class="agrid" id="agrid"></div>
   </div>
 </section>
@@ -278,11 +278,12 @@ document.getElementById('plans').innerHTML=CL.map(c=>`<article class="plan"><p c
 <ul>${c.it.map(([q,t,s])=>`<li><b>${q}</b><div><strong>${t}</strong><span>${s}</span></div></li>`).join('')}</ul>
 <div class="pbox"><p class="de">de <s>R$ ${c.de}</s> por</p><p class="par">12x de <b>R$ ${c.par}</b></p><p class="tot">ou R$ ${c.tot} à vista</p></div>
 <a class="btn g" href="${wa(`Olá, Veryluska! Quero entrar no Clube Pele ${c.n}. Pode me passar os próximos passos?`)}">${icon}Quero o Clube ${c.n}</a></article>`).join('');
-const AV=[['Facial','Rosto','limpeza, revitalização, microagulhamento, skinbooster, laser e tratamento de manchas, acne e envelhecimento'],
- ['Corporal','Corpo','tratamentos para o corpo, com protocolo e acompanhamento'],
- ['Capilar','Cabelo e couro cabeludo','queda, afinamento e saúde do couro cabeludo']];
+const AV=[['Bioestimulador','Facial · injetável','estímulo de colágeno para firmeza, flacidez e qualidade da pele','bioestimulador'],
+ ['Preenchimento','Facial · injetável','ácido hialurônico para contorno, volume e harmonização','preenchimento'],
+ ['Corporal','Corpo','tratamentos para o corpo, com protocolo e acompanhamento','procedimentos corporais'],
+ ['Capilar','Cabelo e couro cabeludo','queda, afinamento e saúde do couro cabeludo','procedimentos capilares']];
 const WN='https://wa.me/5563991258121?text=';
-document.getElementById('agrid').innerHTML=AV.map(([n,a,d])=>`<a class="acard" href="${WN+encodeURIComponent(`Olá, Veryluska! Quero agendar uma avaliação para procedimentos ${n.toLowerCase()}s.`.replace('capilars','capilares').replace('corporals','corporais').replace('facials','faciais'))}"><p class="k">${a}</p><h3>${n}</h3><span>${d}</span><em>${icon}Agendar avaliação ${n.toLowerCase()}</em></a>`).join('');
+document.getElementById('agrid').innerHTML=AV.map(([n,a,d,m])=>`<a class="acard" href="${WN+encodeURIComponent(`Olá, Veryluska! Quero agendar uma avaliação para ${m}.`)}"><p class="k">${a}</p><h3>${n}</h3><span>${d}</span><em>${icon}Agendar avaliação</em></a>`).join('');
 const PAGAMENTO='';// link de pagamento do skincare online (quando tiver)
 document.getElementById('pagar').href=PAGAMENTO||'https://wa.me/5563991258121?text='+encodeURIComponent('Olá, Veryluska! Quero o skincare personalizado online (R$ 69,90). Como faço o pagamento?');
 document.getElementById('wConsulta').href=wa('Olá, Veryluska! Quero agendar minha consulta (limpeza de pele + avaliação facial + skincare personalizado).');
