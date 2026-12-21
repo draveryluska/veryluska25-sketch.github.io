@@ -197,7 +197,7 @@ footer .reg{letter-spacing:.18em;text-transform:uppercase;font-size:12.5px;margi
       <p class="lead">Para quem quer começar a cuidar da pele investindo pouco, sem vir ao consultório. Você responde um questionário rápido e recebe a sua rotina no WhatsApp.</p>
       <span class="tag">Você escolhe: produtos premium ou mais em conta</span>
       <div class="obtns">
-        <a class="btn g" id="pagar" href="#">Quero meu skincare online</a>
+        <a class="btn g" id="pagar" href="#">Pagar R$ 69,90 · Pix ou cartão</a>
         <a class="lk" href="questionario/">Já paguei · responder o questionário →</a>
       </div>
       <p class="note">É uma orientação de skincare feita a partir das suas respostas, sem avaliação presencial. Para tratamentos e uma avaliação completa da pele, agende a consulta.</p>
@@ -284,7 +284,7 @@ const AV=[['Bioestimulador','Facial · injetável','estímulo de colágeno para 
  ['Capilar','Cabelo e couro cabeludo','queda, afinamento e saúde do couro cabeludo','procedimentos capilares']];
 const WN='https://wa.me/5563991258121?text=';
 document.getElementById('agrid').innerHTML=AV.map(([n,a,d,m])=>`<a class="acard" href="${WN+encodeURIComponent(`Olá, Veryluska! Quero agendar uma avaliação para ${m}.`)}"><p class="k">${a}</p><h3>${n}</h3><span>${d}</span><em>${icon}Agendar avaliação</em></a>`).join('');
-const PAGAMENTO='';// link de pagamento do skincare online (quando tiver)
+const PAGAMENTO='https://link.infinitepay.io/draverykuska/VC1DLTItSQ-quGsCbxgkS-69,90';// link de pagamento do skincare online (quando tiver)
 document.getElementById('pagar').href=PAGAMENTO||'https://wa.me/5563991258121?text='+encodeURIComponent('Olá, Veryluska! Quero o skincare personalizado online (R$ 69,90). Como faço o pagamento?');
 document.getElementById('wConsulta').href=wa('Olá, Veryluska! Quero agendar minha consulta (limpeza de pele + avaliação facial + skincare personalizado).');
 }
